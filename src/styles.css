@@ -1,0 +1,111 @@
+/* A-Frame VR Project Styles */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* Ensure A-Frame scene takes full viewport */
+a-scene {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* Custom cursor styles */
+#cursor {
+  cursor: pointer;
+}
+
+/* Loading screen styles */
+.a-loader {
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-family: 'Arial', sans-serif;
+}
+
+.a-loader-title {
+  font-size: 2em;
+  margin-bottom: 1em;
+}
+
+.a-loader-spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 3px solid white;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* VR UI button styles */
+.vr-ui {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.vr-button {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.vr-button:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .vr-ui {
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .vr-button {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+}
+
+/* Custom animations for interactive elements */
+.clickable {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.clickable:hover {
+  filter: brightness(1.1);
+}
+
+/* Scene-specific styles */
+.scene-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Performance optimizations */
+a-scene {
+  will-change: transform;
+}
+
+/* Custom material overrides */
+.custom-material {
+  metalness: 0.1;
+  roughness: 0.8;
+}
